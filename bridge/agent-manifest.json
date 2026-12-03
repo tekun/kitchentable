@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "kitchen_table"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

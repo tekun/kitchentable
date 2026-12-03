@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KitchenTable · Rehearse the money talk</title>
+  <meta name="description" content="An open agentic website for rehearsing hard money conversations in families: a facilitator, a role-played family member, a coach and a safety guard run in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/page-ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#practice">Skip to the practice room</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="KitchenTable home">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="3" y="12" width="26" height="4" rx="2" fill="currentColor"/><rect x="6" y="16" width="3" height="11" rx="1.5" fill="currentColor"/><rect x="23" y="16" width="3" height="11" rx="1.5" fill="currentColor"/><circle cx="11" cy="7" r="3" fill="#e9a23b"/><circle cx="21" cy="7" r="3" fill="#e9a23b"/></svg>
+        <span>KitchenTable</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#practice">Practice</a>
+        <a href="#frameworks">Frameworks</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#notebook">Notebook</a>
+        <a id="fairshare-link" href="https://tekun.github.io/fairshare/" target="_blank" rel="noopener">FairShare ↗</a>
+      </nav>
+      <span class="pill" title="KitchenTable is a rehearsal tool">Practice only · not therapy or financial advice</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">An open agentic website</p>
+        <h1 id="hero-title">Rehearse the money talk <em>before</em> it happens.</h1>
+        <p class="lede">Saying no to a loan. Owning a hidden debt. Sharing a parent's care costs. Pick the conversation, practise it out loud with a family member played by an AI agent, and get coached on four short frameworks you can remember at the table.</p>
+        <ol class="steps">
+          <li><strong>Pick</strong> a scenario and how tough the other person should be.</li>
+          <li><strong>Practise</strong> by typing or speaking, with the assistant or offline.</li>
+          <li><strong>Get coached</strong>: a 0–100 score, your own words quoted, one fix, and a Repair Note if things got hot.</li>
+        </ol>
+        <div class="hero-actions">
+          <a class="btn primary" href="#practice">Choose a conversation</a>
+          <a class="btn ghost" href="#how">How the agents work</a>
+        </div>
+      </div>
+      <figure class="agent-map" id="how" aria-labelledby="agent-map-title">
+        <figcaption id="agent-map-title">One agent network, running in your browser</figcaption>
+        <ul>
+          <li><span class="dot host"></span><strong>Facilitator</strong> picks the scenario and level, runs the session</li>
+          <li><span class="dot persona"></span><strong>Family persona</strong> role-plays Marcus, Jordan, Mama Rosa, Dani or Lena</li>
+          <li><span class="dot coach"></span><strong>Coach</strong> scores you with fixed, repeatable checks</li>
+          <li><span class="dot safety"></span><strong>Safety guard</strong> stops on crisis language and shows help lines</li>
+          <li><span class="dot peer"></span><strong>FairShare</strong> (another agentic site) puts fair numbers on a shared cost, after you allow it</li>
+        </ul>
+        <p class="small">Published as <a href="agent-manifest.json">agent-manifest.json</a> and <a href="kitchen_table.network.json">kitchen_table.network.json</a>. Your key stays in this tab.</p>
+      </figure>
+    </section>
+
+    <section id="practice" class="band" aria-labelledby="practice-title">
+      <div class="wrap">
+        <h2 id="practice-title">The practice room</h2>
+        <p class="section-lede">Choose a conversation and a level. Practise with the AI assistant (your own key), or rehearse offline right now with scripted replies and the same coach checks.</p>
+
+        <fieldset class="levels" id="level-picker">
+          <legend>How tough should they be?</legend>
+          <label><input type="radio" name="level" value="1"> <span><strong>Gentle</strong> mostly cooperative</span></label>
+          <label><input type="radio" name="level" value="2" checked> <span><strong>Realistic</strong> pushes back, then softens</span></label>
+          <label><input type="radio" name="level" value="3"> <span><strong>Tough</strong> fire, guilt, flood</span></label>
+        </fieldset>
+
+        <div class="room">
+          <div class="scenario-list" id="scenario-list" role="list" aria-label="Scenarios"></div>
+
+          <aside class="session" id="session" aria-live="polite" aria-labelledby="session-title">
+            <h3 id="session-title">Your session</h3>
+            <div id="session-empty" class="empty">
+              <p>No conversation open yet. Pick one on the left.</p>
+              <p class="small">Everything you practise stays in this browser tab.</p>
+            </div>
+            <div id="session-body" hidden>
+              <p class="session-meta"><span id="session-scenario"></span> · <span id="session-level"></span> · <span id="session-mode"></span></p>
+              <p class="goal"><strong>Your goal:</strong> <span id="session-goal"></span></p>
+              <p class="persona-line" id="session-persona"></p>
+
+              <div class="checklist" aria-label="Four Sentences, live">
+                <div class="checklist-head">
+                  <span>The Four Sentences, live</span>
+                  <span class="live-score" id="live-score" title="Live score from the coach's fixed checks">–</span>
+                </div>
+                <ul id="checklist"></ul>
+                <p class="heat" id="heat-note" hidden>Heat showed. Try the Cool Ninety: notice, breathe out long, “I want to answer that well. Give me a minute.”</p>
+              </div>
+
+              <div id="offline-box" class="offline" hidden>
+                <div class="transcript" id="transcript" aria-label="Rehearsal transcript"></div>
+                <form id="offline-form" class="offline-form" autocomplete="off">
+                  <label for="offline-input" class="sr-only">Your line</label>
+                  <input id="offline-input" maxlength="600" placeholder="Say your line…">
+                  <button type="button" class="mic" data-mic-target="#offline-input" aria-label="Speak your line" title="Speak (Web Speech)">🎙</button>
+                  <button type="submit" class="btn primary small-btn">Say it</button>
+                </form>
+              </div>
+              <div id="assistant-hint" class="assistant-hint" hidden>
+                <p>Practising with the assistant: talk in the chat below. Your lines are checked here as you go.</p>
+                <a class="btn ghost small-btn" href="#assistant">Go to the chat</a>
+              </div>
+
+              <div class="session-actions">
+                <button type="button" class="btn primary" id="score-btn">End &amp; get coached</button>
+                <button type="button" class="btn ghost" id="restart-btn">Start over</button>
+              </div>
+              <p class="form-error" id="session-error" role="alert"></p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="scorecard" id="scorecard" hidden aria-labelledby="scorecard-title">
+          <div class="scorecard-head">
+            <h3 id="scorecard-title">Coach's scorecard</h3>
+            <div class="score-ring" id="score-ring"><span id="score-value">0</span><small>/100</small></div>
+          </div>
+          <ul class="step-results" id="step-results"></ul>
+          <p class="top-fix"><strong>Top fix:</strong> <span id="top-fix"></span></p>
+          <p id="fifth-note" class="small" hidden></p>
+          <p id="ask-note" class="small"></p>
+
+          <form id="repair-form" class="repair-form" autocomplete="off">
+            <h4>Your Repair Note</h4>
+            <p class="small">What I did · What I meant · When we try again. Under sixty words. Offer the time, then don't wait for a reply.</p>
+            <label for="rn-did">What I did</label>
+            <textarea id="rn-did" rows="2" maxlength="300"></textarea>
+            <label for="rn-meant">What I meant</label>
+            <textarea id="rn-meant" rows="2" maxlength="300"></textarea>
+            <label for="rn-when">When we try again</label>
+            <textarea id="rn-when" rows="2" maxlength="200"></textarea>
+            <div class="repair-foot">
+              <span class="small" id="rn-count">0 words</span>
+              <button type="submit" class="btn primary">Save to my notebook</button>
+            </div>
+            <p class="form-error" id="rn-error" role="alert"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="frameworks" class="wrap" aria-labelledby="frameworks-title">
+      <h2 id="frameworks-title">Four cards to keep at the table</h2>
+      <p class="section-lede">The coach judges your practice against these, and nothing else.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="assistant" class="assistant band" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <h2 id="assistant-heading">Ask the KitchenTable facilitator</h2>
+        <p>Pick and practise a conversation in the chat. The facilitator calls the family persona, the coach and the safety guard, and can ask FairShare to split a shared cost after you allow it on a card.</p>
+        <p class="assistant-note">Your messages and this page's practice data go to the AI provider you choose in the settings below. Your key is kept in this browser tab only and is deleted when you close it. Before any message leaves, this page checks it for crisis language. You confirm saving a Repair Note before it happens.</p>
+        <div class="voice-bar">
+          <button type="button" class="mic" data-mic-target="#ns-input" aria-label="Speak into the chat" title="Speak (Web Speech)">🎙 Speak</button>
+          <label class="toggle"><input type="checkbox" id="read-aloud"> Read replies aloud</label>
+          <button type="button" class="btn ghost small-btn" id="consent-review">Privacy &amp; consent</button>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="notebook" class="wrap" aria-labelledby="notebook-title">
+      <h2 id="notebook-title">Your Repair Notes</h2>
+      <p class="section-lede">Saved in this browser tab only. Copy one to send it yourself; KitchenTable never sends anything.</p>
+      <div id="notes" class="notes"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>KitchenTable</strong> is practice, not therapy, crisis care, or financial, legal or tax advice. All people and amounts in the scenarios are fictional.
+        <button type="button" class="linklike" id="show-help">Help lines</button>
+      </div>
+      <div class="small">
+        Agent web files: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="kitchen_table.network.json">network</a> · <a href="links.json">links.json</a> · <a href=".well-known/nsdeploy.json">.well-known</a> · Spec: Worldwide Agentic Web MVP Profile 0.3
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="consent-gate" class="kt-dialog" aria-labelledby="consent-title">
+    <h2 id="consent-title">Before the agents start</h2>
+    <ul class="consent-points">
+      <li><strong>It's practice.</strong> The agents role-play and coach. They are not a counsellor, crisis line or financial adviser, and they never contact real people.</li>
+      <li><strong>Where your words go.</strong> Messages you send in the chat, and the practice data the agents read from this page, go to the AI provider you choose, using your own key.</li>
+      <li><strong>Your key stays in this tab.</strong> It is kept in this tab's session storage, sent only to that provider, never to KitchenTable or FairShare, and deleted when you close the tab.</li>
+      <li><strong>You stay in control.</strong> Before the assistant contacts another site (FairShare) you get a card to allow or decline. Before it saves a note, you review it.</li>
+      <li><strong>Safety first.</strong> Each message is checked on this page before it is sent. If it mentions self-harm, violence or danger, the practice stops and help lines appear.</li>
+    </ul>
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" id="consent-yes">I understand, start</button>
+      <button type="button" class="btn ghost" id="consent-no">Not now</button>
+    </div>
+  </dialog>
+
+  <dialog id="safety-stop" class="kt-dialog safety" aria-labelledby="safety-title">
+    <h2 id="safety-title">Let's pause here</h2>
+    <p id="safety-message"></p>
+    <ul id="helplines" class="helplines"></ul>
+    <p class="small">Your message was not sent to any AI provider.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn primary" id="safety-close">Close</button>
+      <button type="button" class="btn ghost" id="safety-resume">I'm safe, return to practice</button>
+    </div>
+  </dialog>
+</body>
+</html>

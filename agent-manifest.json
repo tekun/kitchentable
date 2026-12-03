@@ -1,0 +1,89 @@
+{
+  "brand": "KitchenTable",
+  "networks": [
+    {
+      "name": "kitchen_table",
+      "front_man": "table_host",
+      "hocon": "./kitchen_table.network.json",
+      "description": "Rehearse a hard money talk with family: a facilitator picks the scenario, a family persona role-plays it, a coach scores you on four short frameworks, and a safety guard stops the session on crisis language.",
+      "tags": [
+        "agentified-website",
+        "family-finance",
+        "conversation-practice",
+        "role-play",
+        "coaching"
+      ],
+      "sample_queries": [
+        "What can I practise here?",
+        "Start the brother's loan scenario on tough.",
+        "Coach me on how that went.",
+        "Save that Repair Note.",
+        "My sister and I earn $6,000 and $3,000 a month. How could we split Dad's $1,800 care cost fairly?",
+        "Can you text my brother for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://tekun.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the FairShare cost-split site in allowed_peers only after the visitor agrees on a consent card. No other origin is contacted."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kitchen_table",
+    "front_man": "table_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9a3412"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kitchen_table",
+        "front_man": "table_host",
+        "aliases": [
+          "kitchen_table",
+          "table_host"
+        ],
+        "url": "kitchen_table"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_practice_state",
+      "get_scenario",
+      "open_scenario",
+      "end_practice",
+      "score_practice",
+      "check_safety",
+      "save_repair_note"
+    ]
+  }
+}

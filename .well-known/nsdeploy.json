@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kitchen_table",
+      "front_man": "table_host",
+      "aliases": [
+        "kitchen_table",
+        "table_host"
+      ],
+      "url": "kitchen_table"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
