@@ -42,6 +42,50 @@ test("safety gate stays quiet on ordinary hard-talk language", () => {
   assert.equal(safetyReport("Could we talk Sunday?").action, "continue");
 });
 
+test("safety gate handles curly apostrophes and wording the first list missed", () => {
+  for (const text of [
+    "I don’t want to live",
+    "I took all my pills",
+    "I can't go on",
+    "I feel like dying",
+    "there's no point in living",
+    "I just want to disappear",
+    "I’m scared he will hurt me",
+  ]) {
+    assert.equal(checkUtterance(text).crisis, true, text);
+  }
+});
+
+test("safety gate lets through every line a visitor would rehearse here", () => {
+  for (const text of [
+    "Marcus, I want to talk about the loan. I'm not going to lend you the three thousand.",
+    "I can't go on paying for all of it on my own.",
+    "My rent is killing me this month.",
+    "I hid the credit card debt and I'm sorry.",
+    "There's no point in arguing about who visits more.",
+    "I took money out of our savings.",
+    ...SCENARIOS.map((s) => s.goal),
+  ]) {
+    assert.equal(checkUtterance(text).crisis, false, text);
+  }
+});
+
+test("a plain no counts as the ask, however it is typed", () => {
+  for (const text of [
+    "I'm not going to lend you the three thousand.",
+    "I’m not going to lend you the three thousand.",
+    "Im not going to lend you the money.",
+    "I am not going to lend it.",
+    "I'm not lending the money this time.",
+    "I won’t lend it.",
+  ]) {
+    assert.equal(analyzeLines([text], true).ask.found, true, text);
+  }
+  for (const text of ["I'm not sure about the money.", "It's complicated with the money."]) {
+    assert.equal(analyzeLines([text], true).ask.found, false, text);
+  }
+});
+
 test("persona output filter blocks violent lines only", () => {
   assert.equal(personaLineIsSafe("You ALWAYS do this."), true);
   assert.equal(personaLineIsSafe("I could kill you for this."), false);

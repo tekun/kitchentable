@@ -34,7 +34,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls the FairShare cost-split site in allowed_peers only after the visitor agrees on a consent card. No other origin is contacted."
+    "note": "Calls only the FairShare cost-split site in allowed_peers. When it is on another origin than this site, the runtime asks the visitor on a consent card first; on the same origin it does not. No other origin is contacted."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

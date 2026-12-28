@@ -20,7 +20,7 @@ A four-agent network runs **in the visitor's browser** on the visitor's own AI k
 | **FairShare** (peer site, its own manifest and network) | splits a shared family cost by income / equally / by weights | its bridge-shared `split_costs` read |
 
 Safety does not depend on a model: the page checks every chat message **before** it is
-sent; crisis language is never forwarded to any agent or provider, the practice pauses
+sent; a message that trips the check is never forwarded to any agent or provider, the practice pauses
 and help lines open. KitchenTable is practice, not therapy, crisis care, or financial advice.
 
 ## Spec conformance at a glance
@@ -34,7 +34,7 @@ and help lines open. KitchenTable is practice, not therapy, crisis care, or fina
 | Browser runtime | `runtime/` (agentify-website copy of nsDeploy, unchanged) |
 | Site actions with schemas and effects | `site-actions.js` (read / write / irreversible) |
 | User confirmation before an irreversible write | `site.js` dialog for `save_repair_note` |
-| Consent before contacting another origin | runtime consent card for FairShare + KitchenTable's own consent pop-up |
+| Consent before contacting another origin | runtime consent card (only when FairShare is on another origin; see *Hosting note*) + KitchenTable's own consent pop-up |
 | BYOK, key only in the browser, only to the router | runtime settings panel; `js/session-keys.js` keeps it in **sessionStorage only** |
 | Peer network fetched from its own site, runs in caller's browser | `https://tekun.github.io/fairshare/fairshare_splitter` (FairShare) |
 | Bridge for callers | `bridge/action-bridge.html` (KitchenTable shares no actions) |
@@ -97,11 +97,26 @@ node vendor/agentify-website/scripts/check_partner.mjs https://tekun.github.io/f
 ## Files
 
 `index.html`, `styles.css`, `favicon.svg` — the page · `js/content.js` scenarios, levels,
-cards, help lines · `js/coach.js` deterministic coach · `js/safety.js` crisis gate ·
+cards, help lines · `js/coach.js` deterministic coach · `js/safety.js` crisis gate, `js/safety-rules.js` its word patterns ·
 `js/practice-store.js` the page object (`App.page`) · `js/page-ui.js` rendering, offline
 rehearsal, voice (Web Speech) · `js/chat-gate.js` consent + safety in front of the chat ·
 `js/session-keys.js` session-only BYOK · `site.js` assistant mount + confirmation dialog ·
 `site-actions.js` website actions · `bridge/` (built) · `runtime/` · `tests/`.
+
+## Safety
+
+The crisis gate is a list of word patterns from our own Hard Talks Coach project, not a clinical
+tool or a crisis service. It misses some real danger, mostly indirect wording. We measured it on
+AI-written lines with one labeller, not on real visitors:
+
+| Rules | Test lines | Danger lines caught | False alarms |
+| --- | --- | --- | --- |
+| this site before 23 Dec 2026 | sets 1-3, 220 danger + 220 safe | 22/220 (10%) | 9/220 (4%) |
+| Hard Talks Coach version 3 | set 3, unseen when scored, 100 + 100 | 73/100 (95% CI 64-81%) | 11/100 |
+| **now installed** (version 4 plus this site's first list) | none unseen | no fair figure yet | no fair figure yet |
+
+Version 4 was tuned on all three sets, so its score on them (220/220, 12 false alarms) says nothing
+about new wording. When the gate fires, practice pauses and one click resumes it.
 
 ## Limits
 

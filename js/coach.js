@@ -6,7 +6,7 @@
 import { CARDS } from "./content.js";
 
 export const ASK_RE = new RegExp(
-  String.raw`\b(could|can|would|will)\s+(you|we)\b|\bi\s+(can'?t|cannot|won'?t|am\s+not\s+going\s+to|'m\s+not\s+going\s+to)\b`
+  String.raw`\b(could|can|would|will)\s+(you|we)\b|\bi(\s+(can'?t|cannot|won'?t|am\s+not\s+going\s+to)|'?m\s+not\s+(going\s+to|able\s+to|lending|sending|paying))\b`
   + String.raw`|\bmy\s+answer\s+is\b|\bthe\s+answer\s+is\s+no\b|\bi'?m\s+(going\s+to\s+)?(send|pay|lend)\b|\bi\s+need\s+you\s+to\b`
   + String.raw`|\bplease\s+(pay|send|repay|share)\b|\bi'?d\s+like\s+(you|us)\s+to\b`,
   "i",
@@ -55,7 +55,8 @@ function firstQuote(lines, regex) {
  * :return: The checks, quotes, flags and ask timing, as plain data.
  */
 export function analyzeLines(lines, isNo = false) {
-  const clean = (lines || []).map((l) => String(l).trim()).filter(Boolean);
+  // Phone keyboards type curly apostrophes; the patterns use straight ones.
+  const clean = (lines || []).map((l) => String(l).replace(/[’‘]/g, "'").trim()).filter(Boolean);
   const joined = clean.join(" ");
   let askIndex = -1;
   let wordsBeforeAsk = 0;
